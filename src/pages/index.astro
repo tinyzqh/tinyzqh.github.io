@@ -39,7 +39,7 @@ const statusLabel: Record<string, string> = {
 const experience = [
   {
     period: '2022 — 2023', role: 'RL Algorithms Engineer', org: 'InspirAI, Hangzhou', honor: 'Top Performance Team',
-    detail: 'Built a card-game AI SDK shipped across four production titles; the Landlord agent reached super-human level against top-ranked professional players. A similar (independently developed) approach also powered a Guandan agent, improving its win rate by 6%.',
+    detail: 'Designed and optimized the algorithmic framework behind a general-purpose card-game AI SDK used in Three Kingdoms Kill, Hearthstone, Dou Dizhu, and Guandan. Owned algorithm design and optimization for the commercially launched Dou Dizhu AI and served as the technical contact with the client; proposed optimizations that raised the Guandan agent\'s win rate by 6%.',
     video: 'https://www.bilibili.com/video/BV19o4y1s7Kf/',
     code: null,
     product: 'https://www.taptap.cn/app/240710',
@@ -54,25 +54,35 @@ const experience = [
     video: 'https://www.bilibili.com/video/BV1LV411p7KD/',
     code: 'https://github.com/tinyzqh/light_mappo',
     product: null,
+    docs: [{ href: '/certificates/baidu-intern-badge-2021.jpg', label: 'Employee badge' }],
     demos: [
       { src: '/images/baidu-mappo-demo.gif', w: 460, h: 208, cap: 'Deployed system — UAV swarm engaging a naval target (EDA-MAPPO)' },
       { src: '/images/light-mappo-demo.gif', w: 400, h: 400, cap: 'light_mappo — open-source prototype (multi-agent PPO)' },
     ],
   },
-];
-
-const service: { name: string; cert?: string }[] = [
-  { name: 'ACM International Conference on Multimedia (ACM MM 2026)' },
-  { name: 'IEEE Transactions on Multimedia' },
-  { name: 'IEEE Transactions on Network Science and Engineering' },
-  { name: 'IEEE Internet of Things Journal' },
-  { name: 'IEEE Open Journal of the Computer Society', cert: '/papers/ojcs-2025-reviewer.pdf' },
+  {
+    period: '2016 — 2019', role: 'Undergraduate Researcher', org: 'Jiangxi Key Laboratory of Advanced Control and Optimization, Nanchang', honor: null,
+    detail: 'Designed deep-RL algorithms for controller parameter tuning and control strategy; the resulting paper in Algorithms (2018, 67 citations) is one of the early works in this direction. Also worked on web data crawling, face-recognition identity verification, and RL-based multi-objective decision making.',
+    video: null,
+    code: null,
+    product: null,
+    docs: [{ href: '/certificates/jiangxi-advanced-control-lab-membership-2018.pdf', label: 'Lab certificate' }],
+    demos: null,
+  },
+  {
+    period: '2016 — 2018', role: 'Team Lead', org: 'Sichen Information Technology Co., Ltd. (ECJTU Science Park), Nanchang', honor: null,
+    detail: 'Joined the company in the East China Jiaotong University Science Park in October 2016 after a full assessment, and became its team lead in October 2017.',
+    video: null,
+    code: null,
+    product: null,
+    docs: [{ href: '/certificates/ecjtu-science-park-membership-2018.pdf', label: 'Certificate' }],
+    demos: null,
+  },
 ];
 
 const links = [
-  { href: '#publications', label: 'Publications' },
-  { href: '/blog', label: 'Blog' },
-  { href: '/resources', label: 'Resources' },
+  { href: '/data/CVZhiqiangHe.pdf', label: 'CV' },
+  { href: '/data/CVZhiqiangHe-zh.pdf', label: '中文简历' },
   { href: 'mailto:tinyzqh@gmail.com', label: 'Email' },
   { href: 'https://scholar.google.com/citations?user=v6o0Dz8AAAAJ&hl=en&oi=sra', label: 'Google Scholar' },
   { href: 'https://github.com/tinyzqh', label: 'GitHub' },
@@ -83,9 +93,14 @@ const links = [
 const inlineLink =
   'font-medium text-accent underline decoration-accent/30 underline-offset-[3px] transition-colors duration-200 hover:text-accent-hover hover:decoration-accent/70';
 
+// Key phrases in running text: same colour as headings, a step heavier
+const em = 'font-semibold text-fg';
+
 // Quiet by default, underline emerges on hover — keeps dense link rows calm
 const link =
   'underline decoration-transparent underline-offset-[3px] transition-colors duration-200 hover:decoration-current';
+// Supporting documents (certificates, badges): present but quieter than real links
+const certLink = `${link} text-[0.8125rem] font-normal text-muted/70 hover:text-fg`;
 const ext = (href: string) =>
   href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {};
 
@@ -97,9 +112,9 @@ const label =
 
 <BaseLayout
   title="Zhiqiang He"
-  description="Zhiqiang He (何志强) — Ph.D. researcher at the University of Electro-Communications, Tokyo, working on reinforcement learning. Publications, experience, awards, and academic service."
+  description="Zhiqiang He (何志强) — Ph.D. researcher at the University of Electro-Communications, Tokyo, working on deep reinforcement learning, plastic neural networks, and large models for decision-making. Publications, experience, awards, and academic service."
 >
-  <div class="mx-auto max-w-[68rem] px-6 py-20 sm:py-28">
+  <div class="mx-auto max-w-[68rem] px-6 pb-4 pt-12 sm:pt-16">
     <!-- Identity -->
     <header class={row}>
       <div class="sm:pt-1">
@@ -119,26 +134,37 @@ const label =
           Zhiqiang He <span lang="zh" class="font-normal text-muted">何志强</span>
         </h1>
 
-        <div class="mt-4 max-w-[72ch] space-y-3 text-justify hyphens-auto text-[1.0625rem] leading-[1.7] text-fg/90">
+        <div class="mt-4 max-w-[72ch] space-y-3 text-left sm:text-justify hyphens-auto text-[1.0625rem] leading-[1.7] text-fg/90">
           <p>
-            Ph.D. researcher in Information Science at the University of Electro-Communications,
-            Tokyo, advised by
+            Ph.D. candidate at the University of Electro-Communications, Tokyo, and a
+            <strong class={em}>JST SPRING Fellow</strong>, advised by
             <a href="https://scholar.google.com/citations?user=95oIprAAAAAJ&hl=en" class={inlineLink} target="_blank" rel="noopener">Prof. Zhi Liu</a>.
-            What I care about is how AI can interact directly with the real world — not an
-            agent that scores well inside a simulator, but one that still works when it meets
-            real users, real networks, and real hardware.
-          </p>
-
-          <p>
-            Before that I received my M.S. in Control Science and Engineering from Northeastern
-            University, Shenyang, advised by
+            Before that I received my M.S. from Northeastern University, Shenyang, advised by
             <a href="http://faculty.neu.edu.cn/wangjiao/zh_CN/zhym/75393/list/index.htm" class={inlineLink} target="_blank" rel="noopener">Prof. Jiao Wang</a>.
           </p>
 
           <p>
-            That is also why I spent time in industry — an RL algorithms engineer at InspirAI
-            and a research intern at Baidu — where the agents I built had to leave the lab and
-            face real players and real deployments.
+            One conviction runs through all my work: <strong class={em}>AI should learn by
+            interacting with the real world directly</strong> — cutting out intermediate proxies and
+            starting from the end goal, rather than polishing a simulator and hoping the result
+            transfers. So I build deep reinforcement learning agents that keep working after
+            deployment: I study why networks lose <strong class={em}>plasticity</strong> and how they
+            <strong class={em}>generalize under distribution shift</strong>, and pursue the same goal
+            through <strong class={em}>automated scientific discovery</strong> — using large models
+            to find algorithms that generalize and resist forgetting.
+          </p>
+
+          <p>
+            The same conviction took me into industry. At <strong class={em}>InspirAI</strong> I built
+            a card-game AI that beat professional players and shipped in four commercial titles;
+            at <strong class={em}>Baidu</strong> my EDA-MAPPO algorithm went into a client's
+            production system.
+          </p>
+
+          <p class="rounded-md border-l-2 border-accent bg-accent-subtle/50 px-4 py-2.5 text-left text-fg">
+            <span class="font-semibold text-accent">On the job market.</span>
+            I graduate in July 2027 and am looking for my next position — feel free to reach out at
+            <a href="mailto:tinyzqh@gmail.com" class={inlineLink}>tinyzqh@gmail.com</a>.
           </p>
         </div>
 
@@ -151,7 +177,7 @@ const label =
     </header>
 
     <!-- Experience -->
-    <section id="experience" class={`${row} mt-24 scroll-mt-16`}>
+    <section id="experience" class={`${row} mt-14 scroll-mt-16`}>
       <h2 class={label}>Experience</h2>
 
       <ol class="space-y-7">
@@ -160,16 +186,17 @@ const label =
             <p class="text-[0.875rem] tabular-nums text-muted/70">{pos.period}</p>
             <p class="mt-1 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-[1.0625rem] font-medium leading-snug text-fg">
               <span>{pos.role}<span class="font-normal text-muted"> · {pos.org}</span>{pos.honor && <span class="ml-2 whitespace-nowrap rounded-full border border-accent/30 px-2 py-px align-[0.1em] text-[0.75rem] font-medium tracking-[0.01em] text-accent/90">{pos.honor}</span>}</span>
-              {(pos.video || pos.code || pos.product) && (
+              {(pos.video || pos.code || pos.product || pos.docs) && (
                 <span class="flex flex-wrap gap-x-4 gap-y-1 text-[0.875rem]">
                   {pos.video && <a href={pos.video} class={inlineLink} target="_blank" rel="noopener">Video</a>}
                   {pos.product && <a href={pos.product} class={inlineLink} target="_blank" rel="noopener">Product</a>}
                   {pos.code && <a href={pos.code} class={inlineLink} target="_blank" rel="noopener">Prototype code</a>}
+                  {pos.docs?.map((d) => <a href={d.href} class={certLink} target="_blank" rel="noopener">{d.label}</a>)}
                 </span>
               )}
             </p>
             {pos.detail && (
-              <p class="mt-1.5 max-w-[82ch] text-justify hyphens-auto text-[0.9375rem] leading-relaxed text-muted/85">
+              <p class="mt-1.5 max-w-[82ch] text-left sm:text-justify hyphens-auto text-[0.9375rem] leading-relaxed text-muted/85">
                 {pos.detail}
               </p>
             )}
@@ -198,7 +225,7 @@ const label =
     </section>
 
     <!-- Awards -->
-    <section id="awards" class={`${row} mt-24 scroll-mt-16`}>
+    <section id="awards" class={`${row} mt-14 scroll-mt-16`}>
       <h2 class={label}>Awards</h2>
 
       <ol class="space-y-4">
@@ -209,7 +236,7 @@ const label =
             </span>
             <span class="text-[0.9375rem] leading-relaxed text-fg/90">
               {n.data.title}
-              {n.data.href && <a href={n.data.href} class={`${link} ml-1.5 text-[0.8125rem] text-muted/70 hover:text-fg`} target="_blank" rel="noopener">Certificate</a>}
+              {n.data.href && <a href={n.data.href} class={`${certLink} ml-1.5`} target="_blank" rel="noopener">Certificate</a>}
             </span>
           </li>
         ))}
@@ -217,43 +244,21 @@ const label =
     </section>
 
     <!-- Academic service -->
-    <section id="service" class={`${row} mt-24 scroll-mt-16`}>
+    <section id="service" class={`${row} mt-14 scroll-mt-16`}>
       <h2 class={label}>Service</h2>
 
-      <div class="space-y-6">
-        <div>
-          <p class="text-[0.9375rem] text-muted/85">Program committee</p>
-          <ul class="mt-2 space-y-1.5 text-[0.9375rem] leading-relaxed text-fg/90">
-            <li>TPC Member, 33rd International Conference on Multimedia Modeling (MMM 2027)</li>
-          </ul>
-        </div>
-
-        <div>
-          <p class="text-[0.9375rem] text-muted/85">Peer reviewer for</p>
-          <ul class="mt-2 space-y-1.5 text-[0.9375rem] leading-relaxed text-fg/90">
-            {service.map((s) => (
-              <li>
-                {s.name}
-                {s.cert && <a href={s.cert} class={`${link} ml-1.5 text-[0.8125rem] text-muted/70 hover:text-fg`} target="_blank" rel="noopener">Certificate</a>}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <p class="text-[0.9375rem] text-muted/85">Conference volunteer</p>
-          <ul class="mt-2 space-y-1.5 text-[0.9375rem] leading-relaxed text-fg/90">
-            <li>
-              Student Volunteer, IEEE INFOCOM 2026, Tokyo
-              <a href="/papers/infocom2026-volunteer.pdf" class={`${link} ml-1.5 text-muted/70 hover:text-fg`} target="_blank" rel="noopener">Certificate</a>
-            </li>
-          </ul>
-        </div>
-      </div>
+      <p class="max-w-[82ch] text-[0.9375rem] leading-relaxed text-fg/90">
+        TPC member of the <strong class={em}>33rd International Conference on Multimedia Modeling
+        (MMM 2027)</strong>; reviewer for the ACM International Conference on Multimedia (ACM MM 2026),
+        IEEE Transactions on Multimedia (TMM), IEEE Transactions on Network Science and Engineering
+        (TNSE), IEEE Internet of Things Journal (IoT-J), and IEEE Open Journal of the Computer
+        Society (OJCS)<a href="/papers/ojcs-2025-reviewer.pdf" class={`${certLink} ml-1.5`} target="_blank" rel="noopener">Certificate</a>;
+        student volunteer at IEEE INFOCOM 2026, Tokyo<a href="/papers/infocom2026-volunteer.pdf" class={`${certLink} ml-1.5`} target="_blank" rel="noopener">Certificate</a>.
+      </p>
     </section>
 
     <!-- Publications -->
-    <section id="publications" class={`${row} mt-24 scroll-mt-16`}>
+    <section id="publications" class={`${row} mt-14 scroll-mt-16`}>
       <div>
         <h2 class={label}>Selected Publications</h2>
         <div class="mt-2.5 hidden flex-col gap-1 text-[0.6875rem] text-muted/50 sm:flex">
