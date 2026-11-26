@@ -44,8 +44,8 @@ const experience = [
     code: null,
     product: 'https://www.taptap.cn/app/240710',
     demos: [
-      { src: '/images/doudizhu-screenshot.jpg', w: 760, h: 428, cap: 'Dou Dizhu (Landlord) — the flagship title shipping the card-game AI' },
-      { src: '/images/guandan-ai-demo.gif', w: 480, h: 267, cap: 'Guandan AI — four agents in a live match (a similar RL approach)' },
+      { src: '/images/doudizhu-demo.gif', w: 480, h: 270, cap: 'Dou Dizhu (Landlord)' },
+      { src: '/images/guandan-ai-demo.gif', w: 480, h: 267, cap: 'Guandan, four AI agents' },
     ],
   },
   {
@@ -56,8 +56,8 @@ const experience = [
     product: null,
     docs: [{ href: '/certificates/baidu-intern-badge-2021.jpg', label: 'Employee badge' }],
     demos: [
-      { src: '/images/baidu-mappo-demo.gif', w: 460, h: 208, cap: 'Deployed system — UAV swarm engaging a naval target (EDA-MAPPO)' },
-      { src: '/images/light-mappo-demo.gif', w: 400, h: 400, cap: 'light_mappo — open-source prototype (multi-agent PPO)' },
+      { src: '/images/baidu-mappo-demo.gif', w: 460, h: 208, cap: 'Deployed UAV-swarm system' },
+      { src: '/images/light-mappo-demo.gif', w: 400, h: 400, cap: 'Prototype' },
     ],
   },
   {
@@ -180,47 +180,57 @@ const label =
     <section id="experience" class={`${row} mt-14 scroll-mt-16`}>
       <h2 class={label}>Experience</h2>
 
-      <ol class="space-y-7">
-        {experience.map((pos) => (
-          <li>
+      <ol class="space-y-8">
+        {experience.map((pos) => {
+          return (
+          <li class="flex flex-col sm:flow-root">
+            {pos.demos && (
+              <figure class="order-last mt-3 sm:float-right sm:order-none sm:mb-3 sm:ml-6 sm:mt-1 sm:w-[25rem]">
+                {/* Floated right like a wrapfigure so the entry's text runs beside it.
+                    Sub-figures share one height and together fill the figure width:
+                    each flexes in proportion to its aspect ratio. */}
+                <div class="flex items-start gap-3">
+                  {pos.demos.map((d, k) => (
+                    <div class="min-w-0" style={`flex: ${d.w / d.h} 1 0%`}>
+                      <a href={d.src} target="_blank" rel="noopener">
+                        <img
+                          src={d.src}
+                          alt={d.cap}
+                          width={d.w}
+                          height={d.h}
+                          loading="lazy"
+                          class="block h-auto w-full rounded-[3px] ring-1 ring-border/60 transition-opacity hover:opacity-85"
+                        />
+                      </a>
+                      <p class="mt-1 text-center text-[0.8125rem] leading-snug text-muted/75">
+                        ({String.fromCharCode(97 + k)}) {d.cap}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </figure>
+            )}
             <p class="text-[0.875rem] tabular-nums text-muted/70">{pos.period}</p>
-            <p class="mt-1 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-[1.0625rem] font-medium leading-snug text-fg">
-              <span>{pos.role}<span class="font-normal text-muted"> · {pos.org}</span>{pos.honor && <span class="ml-2 whitespace-nowrap rounded-full border border-accent/30 px-2 py-px align-[0.1em] text-[0.75rem] font-medium tracking-[0.01em] text-accent/90">{pos.honor}</span>}</span>
-              {(pos.video || pos.code || pos.product || pos.docs) && (
-                <span class="flex flex-wrap gap-x-4 gap-y-1 text-[0.875rem]">
-                  {pos.video && <a href={pos.video} class={inlineLink} target="_blank" rel="noopener">Video</a>}
-                  {pos.product && <a href={pos.product} class={inlineLink} target="_blank" rel="noopener">Product</a>}
-                  {pos.code && <a href={pos.code} class={inlineLink} target="_blank" rel="noopener">Prototype code</a>}
-                  {pos.docs?.map((d) => <a href={d.href} class={certLink} target="_blank" rel="noopener">{d.label}</a>)}
-                </span>
-              )}
+            <p class="mt-1 text-[1.0625rem] font-medium leading-snug text-fg">
+              {pos.role}<span class="font-normal text-muted"> · {pos.org}</span>
             </p>
+            {(pos.honor || pos.video || pos.code || pos.product || pos.docs) && (
+              <p class="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.875rem]">
+                {pos.honor && <span class="whitespace-nowrap rounded-full border border-accent/30 px-2 py-px text-[0.75rem] font-medium tracking-[0.01em] text-accent/90">{pos.honor}</span>}
+                {pos.video && <a href={pos.video} class={inlineLink} target="_blank" rel="noopener">Video</a>}
+                {pos.product && <a href={pos.product} class={inlineLink} target="_blank" rel="noopener">Product</a>}
+                {pos.code && <a href={pos.code} class={inlineLink} target="_blank" rel="noopener">Prototype code</a>}
+                {pos.docs?.map((d) => <a href={d.href} class={certLink} target="_blank" rel="noopener">{d.label}</a>)}
+              </p>
+            )}
             {pos.detail && (
-              <p class="mt-1.5 max-w-[82ch] text-left sm:text-justify hyphens-auto text-[0.9375rem] leading-relaxed text-muted/85">
+              <p class="mt-1.5 text-left sm:text-justify hyphens-auto text-[0.9375rem] leading-relaxed text-muted/85">
                 {pos.detail}
               </p>
             )}
-            {pos.demos && (
-              <div class="mt-3 flex flex-wrap items-start gap-4">
-                {pos.demos.map((d) => (
-                  <figure class="max-w-full">
-                    <img
-                      src={d.src}
-                      alt={d.cap}
-                      width={d.w}
-                      height={d.h}
-                      loading="lazy"
-                      class="h-[7.5rem] w-auto rounded-lg ring-1 ring-border/60"
-                    />
-                    <figcaption class="mt-1.5 max-w-[17rem] text-[0.8125rem] leading-relaxed text-muted/60">
-                      {d.cap}
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
-            )}
           </li>
-        ))}
+          );
+        })}
       </ol>
     </section>
 
