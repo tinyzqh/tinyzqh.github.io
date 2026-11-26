@@ -3,12 +3,17 @@ title: "Silent Neuron Theory and Plasticity Preservation for Deep Reinforcement 
 authors:
   - { name: "Zhiqiang He", me: true }
   - { name: "Zhi Liu" }
-venue: "arXiv preprint"
-venueShort: "arXiv"
-year: 2025
-status: "preprint"
+venue: "IEEE Transactions on Mobile Computing"
+venueShort: "IEEE TMC"
+year: 2026
+status: "accepted"
+impactFactor: 8.8
+quartile: "Q1"
+ccf: "A"
+top: true
+doi: "10.1109/TMC.2026.3752473"
 arxiv: "2505.01584"
-paperUrl: "https://arxiv.org/abs/2505.01584"
+paperUrl: "https://ieeexplore.ieee.org/document/11793193"
 pdf: "https://arxiv.org/pdf/2505.01584"
 image: "/images/papers/resin.jpg"
 tags: ["plasticity", "video-streaming", "deep-rl"]

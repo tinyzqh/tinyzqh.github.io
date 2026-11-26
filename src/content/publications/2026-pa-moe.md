@@ -7,7 +7,7 @@ venue: "IEEE Transactions on Multimedia"
 venueShort: "IEEE TMM"
 year: 2026
 status: "accepted"
-impactFactor: 9.7
+impactFactor: 9.9
 quartile: "Q1"
 ccf: "A"
 top: true

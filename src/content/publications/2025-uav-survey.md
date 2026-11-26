@@ -13,7 +13,7 @@ venue: "IEEE Communications Surveys & Tutorials"
 venueShort: "IEEE COMST"
 year: 2025
 status: "published"
-impactFactor: 42.8
+impactFactor: 46.7
 quartile: "Q1"
 paperUrl: "https://ieeexplore.ieee.org/document/11047530"
 arxiv: "2502.12875"
