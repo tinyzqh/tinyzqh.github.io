@@ -20,3 +20,6 @@ pnpm-debug.log*
 .vscode/
 .idea/
 *.swp
+
+# national ID numbers on these scans: keep local, never publish
+public/certificates/ncre-*
