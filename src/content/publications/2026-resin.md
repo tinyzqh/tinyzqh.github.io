@@ -17,8 +17,9 @@ paperUrl: "https://ieeexplore.ieee.org/document/11793193"
 pdf: "https://arxiv.org/pdf/2505.01584"
 image: "/images/papers/resin.jpg"
 tags: ["plasticity", "video-streaming", "deep-rl"]
-order: 85
+order: 150
 abstract: "Real-world network bandwidth is heterogeneous relative to training conditions. We show that neural networks suffer plasticity loss under this shift, characterize it through silent neurons, and propose Reset Silent Neuron (ReSiN) to preserve adaptability."
+selected: true
 ---
 
 We identify plasticity loss as a core obstacle to generalization in learned bitrate

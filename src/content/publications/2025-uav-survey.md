@@ -20,7 +20,6 @@ arxiv: "2502.12875"
 pdf: "https://arxiv.org/pdf/2502.12875"
 image: "/images/papers/uavsurvey.png"
 tags: ["survey", "drl", "uav", "networking"]
-selected: true
 order: 60
 abstract: "This survey traces the evolution of fundamental reinforcement learning theory and shows how core challenges have driven new methods, applied to UAV communications and networking."
 ---

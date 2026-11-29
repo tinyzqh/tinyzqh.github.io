@@ -14,6 +14,7 @@ impactFactor: 8.5
 quartile: "Q1"
 paperUrl: "https://www.sciencedirect.com/science/article/abs/pii/S0031320322001492"
 pdf: "/papers/erlang.pdf"
+code: "https://github.com/tinyzqh/MSPP"
 image: "/images/papers/erlang.jpg"
 tags: ["model-based-rl", "planning"]
 order: 50

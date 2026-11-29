@@ -17,9 +17,9 @@ code: "https://github.com/tinyzqh/PA-MoE"
 pdf: "https://arxiv.org/pdf/2504.09906"
 image: "/images/papers/pamoe.png"
 tags: ["plasticity", "moe", "video-streaming"]
-selected: true
 order: 100
 abstract: "We address plasticity loss in mixture-of-experts under QoE shifts in adaptive video streaming, with theoretical justification and large-scale empirical validation."
+selected: true
 ---
 
 We mitigate plasticity loss in mixture-of-experts under shifting QoE objectives, with theoretical justification.

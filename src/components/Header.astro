@@ -6,6 +6,7 @@ const isHome = path === '/';
 
 // In-page anchors surfaced in the sticky header on the home page.
 const nav = [
+  { href: '#awards', label: 'Awards' },
   { href: '#experience', label: 'Experience' },
   { href: '#publications', label: 'Publications' },
   { href: '/blog', label: 'Blog' },
@@ -17,7 +18,7 @@ const navLink =
 ---
 
 <header class="sticky top-0 z-40 border-b border-border/40 bg-bg/75 backdrop-blur-md">
-  <div class="mx-auto flex h-14 max-w-[68rem] items-center justify-between px-6">
+  <div class="mx-auto flex h-14 max-w-[60rem] items-center justify-between px-6">
     {isHome ? (
       <nav class="flex min-w-0 gap-x-3 overflow-x-auto sm:gap-x-6">
         {nav.map(({ href, label }) => (
