@@ -1,5 +1,5 @@
 ---
-title: "Real-World OOD Evaluation at Zero Cost: Video Streaming as a Surrogate for Physical Reinforcement Learning Experimentation"
+title: "Real-World OOD Evaluation at Zero Cost: Video Streaming as a Complement to Physical Reinforcement Learning Experimentation"
 authors:
   - { name: "Zhiqiang He", me: true }
   - { name: "Ningjia Wang" }
