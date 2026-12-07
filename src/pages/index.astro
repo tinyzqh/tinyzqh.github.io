@@ -41,12 +41,13 @@ const pubLinks = (p: Pub) =>
     p.data.code ? { href: p.data.code, label: 'Code' } : null,
   ].filter((l): l is { href: string; label: string } => l !== null);
 
+// Journal metrics, set as a column of mono figures (never joined into one string)
 const pubMeta = (p: Pub) =>
   [
     p.data.impactFactor && `IF ${p.data.impactFactor}`,
     p.data.quartile && `JCR ${p.data.quartile}`,
     p.data.ccf && `CCF-${p.data.ccf}`,
-  ].filter(Boolean).join(' · ');
+  ].filter((m): m is string => Boolean(m));
 
 type Doc = { href: string; label: string };
 
@@ -120,7 +121,7 @@ const experience: { period: string; role: string; org: string; detail: string; l
     role: 'Reinforcement Learning Engineer',
     org: 'InspirAI, Hangzhou',
     detail:
-      'Designed a general card-game AI deployed in four commercial games, <strong class="font-semibold text-red-500">ranking No. 1 in China</strong> and defeating professional players. Received the Best Team Award.',
+      'Designed a general card-game AI deployed in four commercial games, <strong class="exp__hi">ranking No. 1 in China</strong> and defeating professional players. Received the Best Team Award.',
     links: [
       { href: 'https://www.bilibili.com/video/BV19o4y1s7Kf/', label: 'Video' },
       { href: 'https://www.taptap.cn/app/240710', label: 'Product' },
@@ -152,7 +153,7 @@ const experience: { period: string; role: string; org: string; detail: string; l
     role: 'Undergraduate Researcher',
     org: 'Jiangxi Key Laboratory of Advanced Control and Optimization',
     detail:
-      'First proposed residual reinforcement learning and applied it to servo systems (<a href="https://www.mdpi.com/1999-4893/11/5/65" class="font-medium text-accent underline decoration-accent/30 underline-offset-[3px] hover:text-accent-hover" target="_blank" rel="noopener">Paper</a>, 68 citations).',
+      'First proposed residual reinforcement learning and applied it to servo systems (<a href="https://www.mdpi.com/1999-4893/11/5/65" class="ilink" target="_blank" rel="noopener">Paper</a>, 68 citations).',
     links: [],
     docs: [{ href: '/certificates/jiangxi-advanced-control-lab-membership-2018.pdf', label: 'Certificate' }],
     demos: [],
@@ -167,268 +168,321 @@ const links = [
   { href: 'https://www.zhihu.com/people/zhiqianghe', label: 'Zhihu' },
 ];
 
-// A link sitting inside running text — coloured and weighted so it reads as one
-const inlineLink =
-  'font-medium text-accent underline decoration-accent/30 underline-offset-[3px] transition-colors duration-200 hover:text-accent-hover hover:decoration-accent/70';
-
-// Quiet by default, underline emerges on hover — keeps dense link rows calm
-const link =
-  'underline decoration-transparent underline-offset-[3px] transition-colors duration-200 hover:decoration-current';
 const ext = (href: string) =>
   href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {};
 
-// Highlighted research keyword, like a soft tag
-const tag = 'rounded-[4px] bg-accent-subtle px-1.5 py-0.5 font-medium text-accent';
+// The CV pair sits in the hero as actions; the profiles follow as plain links.
+const cvLinks = links.slice(0, 2);
+const profileLinks = links.slice(2);
 
-// Each section stacks a large heading above its content, one centred column
-const row = 'block';
-const label = 'mb-5 flex items-center gap-2.5 text-[1.25rem] font-bold leading-tight tracking-[-0.01em] text-fg sm:text-[1.75rem]';
-
-// A bordered, table-like list: rows separated by hairlines
-const table = 'overflow-hidden rounded-lg border border-border/70 divide-y divide-border/60';
-const tableRow = 'grid grid-cols-[4.5rem_minmax(0,1fr)] gap-x-4 px-4 py-3 sm:grid-cols-[5.5rem_minmax(0,1fr)] sm:px-5';
-const groupTitle = 'mb-2 text-[0.8125rem] font-medium text-muted';
+const lead = featured[0];
+const rest = featured.slice(1);
+const pubHref = (p: Pub) => p.data.paperUrl ?? p.data.pdf ?? (p.data.arxiv && `https://arxiv.org/abs/${p.data.arxiv}`);
 ---
+
 
 <BaseLayout
   title="Zhiqiang He"
   description="Zhiqiang He (何志强) — Ph.D. candidate at the University of Electro-Communications, Tokyo, and JST SPRING Researcher, working on neuron dynamics in continual learning and search space design for reinforcement learning and LLM-driven algorithm discovery."
 >
-  <div class="mx-auto max-w-[60rem] px-6 pb-4 pt-12 sm:pt-16">
-    <!-- Identity -->
-    <header class={row}>
-      <div class="flex items-start justify-between gap-6">
-        <div class="min-w-0">
-          <h1 class="text-[1.5rem] font-semibold leading-tight tracking-[-0.02em] sm:text-[2.125rem]">
-            Zhiqiang He <span lang="zh" class="font-normal text-muted">何志强</span>
-          </h1>
-          <p class="mt-2 text-[1rem] text-fg/80 sm:text-[1.0625rem]">
-            Ph.D. Candidate, The University of Electro-Communications · JST SPRING Researcher
-          </p>
-          <p class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.9375rem] text-muted">
-            <a href="mailto:tinyzqh@gmail.com" class={`${link} inline-flex items-center gap-1.5 text-fg/85 hover:text-fg`}>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-              tinyzqh@gmail.com
-            </a>
-            {links.map(({ href, label: text }) => (
-              <a href={href} class={`${link} hover:text-fg`} {...ext(href)}>{text}</a>
-            ))}
-          </p>
-        </div>
-        <img
-          src="/images/tinyzqh.jpg"
-          alt="Zhiqiang He"
-          width="128"
-          height="128"
-          class="h-20 w-20 shrink-0 rounded-full object-cover ring-1 ring-border/60 sm:h-28 sm:w-28"
-          loading="eager"
-        />
-      </div>
-    </header>
-
-    <!-- About -->
-    <section id="about" class={`${row} mt-12 scroll-mt-16`}>
-      <h2 class={label}><span aria-hidden="true">👨‍💻</span>About Me</h2>
-      <div class="space-y-4 text-left sm:text-justify hyphens-auto text-[1.0625rem] leading-[1.7] text-fg/90">
-        <p>
-          I am a Ph.D. candidate at the University of Electro-Communications, Tokyo, advised by
-          <a href="https://scholar.google.com/citations?user=95oIprAAAAAJ&hl=en" class={inlineLink} target="_blank" rel="noopener">Prof. Zhi Liu</a>,
-          and a JST SPRING Researcher. I received my M.S. from Northeastern University, advised by
-          <a href="http://faculty.neu.edu.cn/wangjiao/zh_CN/zhym/75393/list/index.htm" class={inlineLink} target="_blank" rel="noopener">Prof. Jiao Wang</a>.
-          My research focuses on two questions:
+  <!-- Hero: name, one sentence, the CV and contact actions -->
+  <section class="hero" aria-label="Zhiqiang He">
+    <div class="container grid12 hero__grid">
+      <div class="hero__text">
+        <h1 class="hero__name">Zhiqiang He</h1>
+        <p class="hero__zh" lang="zh">何志强</p>
+        <p class="lead hero__lead">
+          Ph.D. candidate at The University of Electro-Communications, Tokyo, and JST SPRING Researcher.
         </p>
-        <ul class="space-y-3 pl-5 marker:text-muted/60 list-disc">
-          <li>
-            <span class={tag}>Neuron Dynamics in Continual Learning</span>
-            <strong class="font-semibold text-fg">How do the internal states of neurons evolve during continual learning?</strong> I analyze
-            phenomena such as silent neurons and plasticity loss, and use these insights to
-            understand the black box of neural network optimization and to keep networks adaptive.
-          </li>
-          <li>
-            <span class={tag}>Search Space Design</span>
-            <strong class="font-semibold text-fg">How should the space an AI searches be designed?</strong> For reinforcement learning, I design
-            policy search spaces for complex decision-making, deployed in card-game AI and
-            multi-agent UAV systems at InspirAI and Baidu. For LLM-driven automated algorithm
-            discovery, I design the search space and the search procedure so that discovered
-            algorithms are verifiable and generalize.
-          </li>
+        <ul class="hero__links">
+          <li><a href="mailto:tinyzqh@gmail.com" class="ilink">tinyzqh@gmail.com</a></li>
+          {cvLinks.map(({ href, label: text }) => (
+            <li><a href={href} class="ilink" {...ext(href)}>{text}</a></li>
+          ))}
+          {profileLinks.map(({ href, label: text }) => (
+            <li><a href={href} class="ilink" {...ext(href)}>{text}</a></li>
+          ))}
         </ul>
-        <p class="text-[0.9375rem] text-muted">
-          <span class="font-medium text-accent">On the job market:</span>
-          graduating in July 2027 and open to positions. Feel free to reach out at
-          <a href="mailto:tinyzqh@gmail.com" class={inlineLink}>tinyzqh@gmail.com</a>.
+      </div>
+      <figure class="hero__portrait">
+        <img src="/images/tinyzqh.jpg" alt="Zhiqiang He" width="512" height="512" loading="eager" fetchpriority="high" />
+      </figure>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="sec">
+    <div class="container grid12">
+      <h2 class="sec__title about__head">About Me</h2>
+      <div class="about__body">
+        <p class="about__intro">
+          I am a Ph.D. candidate at the University of Electro-Communications, Tokyo, advised by
+          <a href="https://scholar.google.com/citations?user=95oIprAAAAAJ&hl=en" class="ilink" target="_blank" rel="noopener">Prof. Zhi Liu</a>,
+          and a JST SPRING Researcher. I received my M.S. from Northeastern University, advised by
+          <a href="http://faculty.neu.edu.cn/wangjiao/zh_CN/zhym/75393/list/index.htm" class="ilink" target="_blank" rel="noopener">Prof. Jiao Wang</a>.
+          My long-term goal is AI that learns directly from the real world, which I approach from two
+          directions:
         </p>
+        <ol class="questions">
+          <li class="question">
+            <h3 class="question__name">Neuron Dynamics in Continual Learning</h3>
+            <p class="question__ask">How do the internal states of neurons evolve during continual learning?</p>
+            <p class="question__body">
+              A network that learns from the real world must keep learning without losing the ability to
+              learn. To keep it learning, we first need to understand how it changes
+              as it learns.
+              I analyze phenomena such as silent neurons and plasticity loss, and use these insights to
+              open the black box of neural network optimization and to keep networks adaptive.
+            </p>
+          </li>
+          <li class="question">
+            <h3 class="question__name">Search Space Design</h3>
+            <p class="question__ask">How should the space an AI searches be designed?</p>
+            <p class="question__body">
+              I believe search is the essence of machine intelligence, so what an AI can find is shaped by
+              the space it searches.
+              For reinforcement learning, I design policy search spaces for complex decision-making, deployed
+              in card-game AI and multi-agent UAV systems at InspirAI and Baidu. For LLM-driven automated
+              algorithm discovery, I design the search space and the search procedure so that discovered
+              algorithms are verifiable and generalize.
+            </p>
+          </li>
+        </ol>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Awards -->
-    <section id="awards" class={`${row} mt-14 scroll-mt-16`}>
-      <h2 class={label}><span aria-hidden="true">🏆</span>Awards and Honors</h2>
-      <div class="space-y-6">
-        {awards.map((g) => (
+  <!-- Featured publications: the lead paper opened, the rest as an index -->
+  <section id="featured" class="sec">
+    <div class="container grid12">
+      <div class="sec__head sec__head--bare">
+        <h2 class="sec__title">Featured Publications</h2>
+      </div>
+
+      {lead && (
+        <article class="case">
+          {lead.data.image && (
+            <a href={pubHref(lead)} class="case__fig" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src={lead.data.image} alt="" loading="lazy" decoding="async" />
+            </a>
+          )}
           <div>
-            <h3 class={groupTitle}>{g.group}</h3>
-            <ol class={table}>
-              {g.items.map((a) => (
-                <li class={`${tableRow} relative ${g.major ? 'bg-accent-subtle/45 before:absolute before:inset-y-0 before:left-0 before:w-[3px] before:bg-accent' : ''}`}>
-                  <span class={`pt-px text-[0.875rem] tabular-nums ${g.major ? 'font-medium text-accent' : 'text-muted/80'}`}>{a.period}</span>
-                  <span class="text-[0.9375rem] leading-relaxed text-fg/90">
-                    <span class={g.major ? 'font-semibold text-fg' : ''}>{a.name}</span>
-                    {a.detail && <span class="text-muted"> ({a.detail})</span>}
-                    {a.docs.map((d) => (
-                      <a href={d.href} class="ml-1.5 inline-flex align-[-0.15em] text-muted/60 transition-colors hover:text-accent" target="_blank" rel="noopener" title={d.label} aria-label={d.label}>
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
-                      </a>
-                    ))}
-                  </span>
-                </li>
+            <h3 class="pub-title case__title">
+              {pubHref(lead) ? <a href={pubHref(lead)} target="_blank" rel="noopener">{lead.data.title}</a> : lead.data.title}
+            </h3>
+            <p class="pub-venue">
+              {lead.data.venue}, <span class="mono">{lead.data.year}</span>
+              {statusLabel[lead.data.status] && <span class="tag">{statusLabel[lead.data.status]}</span>}
+            </p>
+            <p class="pub-authors">
+              {lead.data.authors.map((au, i) => (
+                <><span class={au.me ? 'me' : ''}>{au.name}</span>{au.corresponding && <sup>*</sup>}{i < lead.data.authors.length - 1 ? ', ' : ''}</>
               ))}
-            </ol>
+            </p>
+            <div class="pub-links">
+              {pubLinks(lead).map((l) => <a href={l.href} class="ilink" target="_blank" rel="noopener">{l.label}</a>)}
+            </div>
+            {pubMeta(lead).length > 0 && (
+              <ul class="pub-metrics mono">
+                {pubMeta(lead).map((m) => <li>{m}</li>)}
+              </ul>
+            )}
           </div>
-        ))}
-      </div>
-    </section>
+        </article>
+      )}
 
-    <!-- Experience -->
-    <section id="experience" class={`${row} mt-14 scroll-mt-16`}>
-      <h2 class={label}><span aria-hidden="true">💼</span>Work Experience</h2>
-      <ol class={table}>
+      <ol class="feat-list">
+        {rest.map((p) => {
+          const href = pubHref(p);
+          const meta = pubMeta(p);
+          return (
+            <li class="feat">
+              {p.data.image ? (
+                <a href={href} class="feat__fig" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                  <img src={p.data.image} alt="" loading="lazy" decoding="async" />
+                </a>
+              ) : <span></span>}
+              <div>
+                <h3 class="pub-title">
+                  {href ? <a href={href} target="_blank" rel="noopener">{p.data.title}</a> : p.data.title}
+                </h3>
+                <p class="pub-venue">
+                  {p.data.venue}, <span class="mono">{p.data.year}</span>
+                  {statusLabel[p.data.status] && <span class="tag">{statusLabel[p.data.status]}</span>}
+                </p>
+                <p class="pub-authors">
+                  {p.data.authors.map((au, i) => (
+                    <><span class={au.me ? 'me' : ''}>{au.name}</span>{au.corresponding && <sup>*</sup>}{i < p.data.authors.length - 1 ? ', ' : ''}</>
+                  ))}
+                </p>
+                <div class="feat__meta">
+                  <div class="pub-links">
+                    {pubLinks(p).map((l) => <a href={l.href} class="ilink" target="_blank" rel="noopener">{l.label}</a>)}
+                  </div>
+                  {meta.length > 0 && <ul class="pub-metrics mono">{meta.map((m) => <li>{m}</li>)}</ul>}
+                </div>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience" class="sec">
+    <div class="container grid12">
+      <div class="sec__head sec__head--bare">
+        <h2 class="sec__title">Work Experience</h2>
+      </div>
+      <ol class="exp-list">
         {experience.map((e) => (
-          <li class={`grid grid-cols-1 gap-y-1 px-4 py-3 sm:gap-x-4 sm:gap-y-0 sm:px-5 ${e.demos.length ? 'sm:grid-cols-[5.5rem_minmax(0,1fr)_auto]' : 'sm:grid-cols-[5.5rem_minmax(0,1fr)]'}`}>
-            <span class="pt-0.5 text-[0.875rem] tabular-nums text-muted/80">{e.period}</span>
-            <div>
-              <p class="text-[1rem] font-medium leading-snug text-fg">
-                {e.role}<span class="font-normal text-accent"> · {e.org}</span>
-              </p>
-              <p class="mt-1 text-[0.9375rem] leading-relaxed text-fg/80">
+          <li class:list={['exp', !e.demos.length && 'exp--plain']}>
+            <span class="exp__period mono">{e.period}</span>
+            <div class="exp__main">
+              <h3 class="exp__role">{e.role}</h3>
+              <p class="exp__org">{e.org}</p>
+              <p class="exp__detail">
                 <Fragment set:html={e.detail} />
-                {e.links.map((l) => (
-                  <a href={l.href} class={`${inlineLink} ml-2 whitespace-nowrap text-[0.875rem]`} {...ext(l.href)}>{l.label}</a>
-                ))}
                 {e.docs.map((d) => (
-                  <a href={d.href} class="ml-2 inline-flex align-[-0.15em] text-muted/60 transition-colors hover:text-accent" target="_blank" rel="noopener" title={d.label} aria-label={d.label}>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
+                  <a href={d.href} class="doc" target="_blank" rel="noopener" title={d.label} aria-label={d.label}>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
                   </a>
                 ))}
               </p>
+              {e.links.length > 0 && (
+                <p class="exp__links">
+                  {e.links.map((l) => (
+                    <a href={l.href} class="ilink" {...ext(l.href)}>{l.label}</a>
+                  ))}
+                </p>
+              )}
             </div>
             {e.demos.length > 0 && (
-              <div class="mt-2 flex h-24 gap-2 sm:col-start-3 sm:row-start-1 sm:mt-0 sm:h-auto sm:min-h-[5.5rem] sm:self-stretch">
+              <div class="exp__demos">
                 {e.demos.map((d) => (
-                  <a href={d.src} target="_blank" rel="noopener" title={d.cap} class="relative block min-w-0 flex-1 overflow-hidden rounded-[3px] ring-1 ring-border/60 sm:w-[8.5rem] sm:flex-none">
-                    <img src={d.src} alt={d.cap} width={d.w} height={d.h} loading="lazy" class="absolute inset-0 h-full w-full object-cover transition-opacity hover:opacity-85" />
-                  </a>
+                  <figure class="demo" data-kind="product">
+                    <a href={d.src} target="_blank" rel="noopener" title={d.cap}>
+                      <img src={d.src} alt={d.cap} width={d.w} height={d.h} loading="lazy" />
+                    </a>
+                    <figcaption>{d.cap}</figcaption>
+                  </figure>
                 ))}
               </div>
             )}
           </li>
         ))}
       </ol>
-    </section>
+    </div>
+  </section>
 
-    <!-- Featured publications -->
-    <section id="featured" class={`${row} mt-14 scroll-mt-16`}>
-      <h2 class={label}><span aria-hidden="true">✨</span>Featured Publications</h2>
-      <ol class="space-y-4">
-        {featured.map((p) => {
-          const href = p.data.paperUrl ?? p.data.pdf ?? (p.data.arxiv && `https://arxiv.org/abs/${p.data.arxiv}`);
-          const meta = pubMeta(p);
-          return (
-          <li class="flex flex-col gap-4 rounded-lg border border-border/70 bg-bg-elevated/60 p-4 shadow-[0_2px_10px_rgba(0,0,0,0.05)] transition-colors duration-200 hover:border-accent/40 hover:bg-accent-subtle/25 sm:flex-row sm:items-center sm:gap-5">
-            {p.data.image && (
-              <a href={href} class="block shrink-0 overflow-hidden rounded-md border border-border/50 bg-white sm:w-44 dark:opacity-90 dark:hover:opacity-100" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-                <img src={p.data.image} alt="" loading="lazy" decoding="async" class="aspect-[16/9] h-full sm:aspect-[4/3] w-full object-contain transition-opacity duration-200 hover:opacity-85" />
-              </a>
-            )}
-            <div class="min-w-0">
-              <h3 class="text-[1.0625rem] font-semibold leading-snug tracking-[-0.01em] text-fg">
-                {href ? <a href={href} class={`${link} hover:text-accent`} target="_blank" rel="noopener">{p.data.title}</a> : p.data.title}
-              </h3>
-              <p class="mt-1.5 text-[0.9375rem]">
-                <span class="font-medium text-accent">{p.data.venue}</span><span class="tabular-nums text-muted">, {p.data.year}</span>
-                {statusLabel[p.data.status] && <span class="ml-2 rounded-full border border-border/70 px-2 py-px text-[0.6875rem] font-medium uppercase tracking-[0.06em] text-muted/80 align-[0.08em]">{statusLabel[p.data.status]}</span>}
-              </p>
-              <p class="mt-1 text-[0.875rem] italic leading-relaxed text-muted">
-                {p.data.authors.map((au, i) => (
-                  <><span class={au.me ? 'font-semibold not-italic text-fg' : ''}>{au.name}</span>{au.corresponding && <sup>*</sup>}{i < p.data.authors.length - 1 ? ', ' : ''}</>
-                ))}
-              </p>
-              <p class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.875rem]">
-                {pubLinks(p).map((l) => <a href={l.href} class={inlineLink} target="_blank" rel="noopener">[{l.label}]</a>)}
-                {meta && <span class="text-[0.8125rem] tabular-nums text-muted/70">{meta}</span>}
-              </p>
-            </div>
-          </li>
-          );
-        })}
-      </ol>
-    </section>
+  <!-- Awards: the ledger, on a paper band -->
+  <section id="awards" class="sec band">
+    <div class="container grid12">
+      <div class="sec__head sec__head--bare">
+        <h2 class="sec__title">Awards and Honors</h2>
+      </div>
+      <table class="ledger">
+        <thead>
+          <tr><th scope="col">Year</th><th scope="col">Award</th><th scope="col">Note</th><th scope="col" class="ledger__docs">Certificate</th></tr>
+        </thead>
+        {awards.map((g) => (
+          <tbody>
+            <tr class="ledger__group"><th scope="colgroup" colspan="4">{g.group}</th></tr>
+            {g.items.map((a, i) => (
+              <tr class:list={['ledger__row', g.major && 'ledger__row--major', g.major && i === 0 && 'ledger__row--lead']}>
+                <td class="ledger__year">{a.period}</td>
+                <td class="ledger__name">{a.name}</td>
+                <td class="ledger__note">{a.detail}</td>
+                <td class="ledger__docs">
+                  {a.docs.map((d) => (
+                    <a href={d.href} class="doc" target="_blank" rel="noopener" title={d.label} aria-label={d.label}>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
+                    </a>
+                  ))}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        ))}
+      </table>
+    </div>
+  </section>
 
-    <!-- Academic service -->
-    <section id="service" class={`${row} mt-14 scroll-mt-16`}>
-      <h2 class={label}><span aria-hidden="true">🎤</span>Services</h2>
-      <ul class="list-disc space-y-2 pl-5 text-[0.9375rem] leading-relaxed text-fg/90 marker:text-muted/50">
-        <li>
-          <span class="font-medium text-fg">Technical Program Committee:</span>
-          International Conference on Multimedia Modeling (MMM 2027)
+  <!-- Academic service -->
+  <section id="service" class="sec">
+    <div class="container grid12">
+      <div class="sec__head sec__head--bare">
+        <h2 class="sec__title">Services</h2>
+      </div>
+      <ul class="svc-list">
+        <li class="svc">
+          <h3 class="svc__role">Technical Program Committee</h3>
+          <p class="svc__what">International Conference on Multimedia Modeling (MMM 2027)</p>
         </li>
-        <li>
-          <span class="font-medium text-fg">Reviewer:</span>
-          ACM MM 2026, IEEE TMM, IEEE TNSE, IEEE IoT-J, IEEE OJCS
-          <a href="/papers/ojcs-2025-reviewer.pdf" class="ml-1 inline-flex align-[-0.15em] text-muted/60 transition-colors hover:text-accent" target="_blank" rel="noopener" title="OJCS reviewer certificate" aria-label="OJCS reviewer certificate">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
-          </a>
+        <li class="svc">
+          <h3 class="svc__role">Reviewer</h3>
+          <p class="svc__what">
+            ACM MM 2026, IEEE TMM, IEEE TNSE, IEEE IoT-J, IEEE OJCS
+            <a href="/papers/ojcs-2025-reviewer.pdf" class="doc" target="_blank" rel="noopener" title="OJCS reviewer certificate" aria-label="OJCS reviewer certificate">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
+            </a>
+          </p>
         </li>
-        <li>
-          <span class="font-medium text-fg">Student Volunteer:</span>
-          IEEE INFOCOM 2026, Tokyo
-          <a href="/papers/infocom2026-volunteer.pdf" class="ml-1 inline-flex align-[-0.15em] text-muted/60 transition-colors hover:text-accent" target="_blank" rel="noopener" title="Volunteer certificate" aria-label="Volunteer certificate">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
-          </a>
+        <li class="svc">
+          <h3 class="svc__role">Student Volunteer</h3>
+          <p class="svc__what">
+            IEEE INFOCOM 2026, Tokyo
+            <a href="/papers/infocom2026-volunteer.pdf" class="doc" target="_blank" rel="noopener" title="Volunteer certificate" aria-label="Volunteer certificate">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
+            </a>
+          </p>
         </li>
       </ul>
-    </section>
-    <!-- All publications -->
-    <section id="publications" class={`${row} mt-14 scroll-mt-16`}>
-      <h2 class={label}><span aria-hidden="true">📑</span>Publications</h2>
-      <div class="space-y-7">
-        <p class="text-[0.9375rem] leading-relaxed text-muted">
-          <sup>*</sup> corresponding author. Also on
-          <a href="https://scholar.google.com/citations?user=v6o0Dz8AAAAJ&hl=en&oi=sra" class={inlineLink} target="_blank" rel="noopener">Google Scholar</a>.
-        </p>
-        {pubGroups.map((grp) => (
-          <div>
-            <div class="mb-3 flex items-center gap-4">
-              <span class="text-[0.8125rem] font-medium tabular-nums text-muted/60">{grp.year}</span>
-              <span class="h-px flex-1 bg-border/50"></span>
-            </div>
-            <ul class="list-disc space-y-4 pl-5 marker:text-muted/50">
-              {grp.items.map((p) => {
-                const meta = pubMeta(p);
-                return (
-                <li class="text-[0.9375rem] leading-relaxed">
-                  <span class="font-medium text-fg">{p.data.title}</span>
-                  <br />
-                  <span class="text-muted">
-                    {p.data.authors.map((au, i) => (
-                      <><span class={au.me ? 'font-semibold text-fg' : ''}>{au.name}</span>{au.corresponding && <sup>*</sup>}{i < p.data.authors.length - 1 ? ', ' : ''}</>
-                    ))}
-                  </span>
-                  <br />
-                  <span class="italic text-fg/75">{p.data.venue}</span><span class="tabular-nums text-muted">, {p.data.year}</span>
-                  {meta && <span class="tabular-nums text-[0.8125rem] text-muted/70"> · {meta}</span>}
-                  {statusLabel[p.data.status] && <span class="ml-2 rounded-full border border-border/70 px-2 py-px text-[0.6875rem] font-medium uppercase tracking-[0.06em] text-muted/80 align-[0.08em]">{statusLabel[p.data.status]}</span>}
-                  <span class="ml-2 inline-flex flex-wrap gap-x-3 text-[0.875rem]">
-                    {pubLinks(p).map((l) => <a href={l.href} class={inlineLink} target="_blank" rel="noopener">[{l.label}]</a>)}
-                  </span>
-                </li>
-                );
-              })}
-            </ul>
-          </div>
-        ))}
-      </div>
-    </section>
+    </div>
+  </section>
 
-  </div>
+  <!-- All publications: the record, by year -->
+  <section id="publications" class="sec">
+    <div class="container grid12">
+      <div class="pubs-head">
+        <h2 class="sec__title">Publications</h2>
+        <p class="pubs-note">
+          <sup>*</sup> corresponding author. Also on
+          <a href="https://scholar.google.com/citations?user=v6o0Dz8AAAAJ&hl=en&oi=sra" class="ilink" target="_blank" rel="noopener">Google Scholar</a>.
+        </p>
+      </div>
+      {pubGroups.map((grp) => (
+        <div class="year">
+          <p class="year__num">{grp.year}</p>
+          <ul class="year__list">
+            {grp.items.map((p) => {
+              const meta = pubMeta(p);
+              return (
+                <li class="entry">
+                  <div>
+                    <p class="entry__title">{p.data.title}</p>
+                    <p class="pub-authors">
+                      {p.data.authors.map((au, i) => (
+                        <><span class={au.me ? 'me' : ''}>{au.name}</span>{au.corresponding && <sup>*</sup>}{i < p.data.authors.length - 1 ? ', ' : ''}</>
+                      ))}
+                    </p>
+                    <p class="entry__venue">
+                      {p.data.venue}, <span class="mono">{p.data.year}</span>
+                      {statusLabel[p.data.status] && <span class="tag">{statusLabel[p.data.status]}</span>}
+                    </p>
+                    <div class="pub-links">
+                      {pubLinks(p).map((l) => <a href={l.href} class="ilink" target="_blank" rel="noopener">{l.label}</a>)}
+                    </div>
+                  </div>
+                  {meta.length > 0 ? <ul class="pub-metrics mono">{meta.map((m) => <li>{m}</li>)}</ul> : <span></span>}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
 </BaseLayout>

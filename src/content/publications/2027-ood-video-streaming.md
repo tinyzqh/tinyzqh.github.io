@@ -1,0 +1,22 @@
+---
+title: "Real-World OOD Evaluation at Zero Cost: Video Streaming as a Surrogate for Physical Reinforcement Learning Experimentation"
+authors:
+  - { name: "Zhiqiang He", me: true }
+  - { name: "Ningjia Wang" }
+  - { name: "Enchao Zhang" }
+  - { name: "Hiroshi Masui" }
+  - { name: "Wen Qiu" }
+venue: "AAAI Conference on Artificial Intelligence"
+venueShort: "AAAI"
+year: 2027
+status: "accepted"
+ccf: "A"
+top: true
+tags: ["ood-generalization", "video-streaming", "deep-rl", "benchmark"]
+image: "/images/papers/ood-abr-bench.gif"
+order: 250
+selected: true
+---
+
+Video streaming as a zero-cost surrogate for real-world out-of-distribution evaluation of
+reinforcement learning, in place of costly physical experimentation.

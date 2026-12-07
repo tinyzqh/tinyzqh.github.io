@@ -21,9 +21,9 @@ export default {
         accent2: 'oklch(var(--accent-2) / <alpha-value>)',
       },
       fontFamily: {
-        sans: ['Geist', 'Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', '"Noto Sans SC"', '"PingFang SC"', '"Hiragino Sans GB"', '"Microsoft YaHei"', '"WenQuanYi Micro Hei"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
-        serif: ['ui-serif', 'Georgia', '"Songti SC"', '"PingFang SC"', 'serif'],
-        mono: ['ui-monospace', '"JetBrains Mono"', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+        sans: ['Newsreader', '"Noto Sans SC"', '"PingFang SC"', '"Hiragino Sans GB"', '"Microsoft YaHei"', 'ui-serif', 'Georgia', 'serif'],
+        serif: ['Newsreader', '"Songti SC"', 'ui-serif', 'Georgia', 'serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'Menlo', 'monospace'],
       },
       fontSize: {
         'display-2xl': ['clamp(3.5rem, 9vw, 7.5rem)', { lineHeight: '0.95', letterSpacing: '-0.04em' }],
@@ -54,5 +54,7 @@ export default {
       },
     },
   },
+  // Hallmark's base.css owns .container (capped, centred); Tailwind's own would override it
+  corePlugins: { container: false },
   plugins: [typography],
 };

@@ -2,20 +2,14 @@
 const year = new Date().getFullYear();
 ---
 
-<footer class="mt-28">
-  <div class="mx-auto max-w-[60rem] px-6 pb-16">
-    <div class="grid gap-x-10 gap-y-3 border-t border-border/40 pt-6 sm:grid-cols-[6.5rem_minmax(0,1fr)]">
-      <span></span>
-      <p class="text-[0.875rem] text-muted/70">
-        <a
-          href="mailto:tinyzqh@gmail.com"
-          class="underline decoration-transparent underline-offset-[3px] transition-colors hover:text-fg hover:decoration-current"
-        >
-          tinyzqh@gmail.com
-        </a>
-        <span class="mx-2 text-muted/30">·</span>
-        <span>© {year} Zhiqiang He</span>
+<footer class="site-foot">
+  <div class="container">
+    <p class="site-foot__mark">Zhiqiang He<span lang="zh">何志强</span></p>
+    <div class="site-foot__row">
+      <p>
+        <a href="mailto:tinyzqh@gmail.com" class="ilink">tinyzqh@gmail.com</a>
       </p>
+      <p class="site-foot__legal">© {year} Zhiqiang He</p>
     </div>
   </div>
 </footer>

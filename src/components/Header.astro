@@ -12,22 +12,22 @@ const nav = [
   { href: '/blog', label: 'Blog' },
   { href: '/resources', label: 'Resources' },
 ];
-
-const navLink =
-  'whitespace-nowrap text-[0.8125rem] sm:text-[0.875rem] text-muted underline decoration-transparent underline-offset-[3px] transition-colors hover:text-fg hover:decoration-current';
 ---
 
-<header class="sticky top-0 z-40 border-b border-border/40 bg-bg/75 backdrop-blur-md">
-  <div class="mx-auto flex h-14 max-w-[60rem] items-center justify-between px-6">
-    {isHome ? (
-      <nav class="flex min-w-0 gap-x-3 overflow-x-auto sm:gap-x-6">
-        {nav.map(({ href, label }) => (
-          <a href={href} class={navLink}>{label}</a>
-        ))}
-      </nav>
-    ) : (
-      <a href="/" class={navLink}>← Zhiqiang He</a>
-    )}
-    <div class="ml-3 shrink-0"><ThemeToggle /></div>
+<header class="site-nav">
+  <div class="container site-nav__bar">
+    <a href="/" class:list={['site-nav__mark', isHome && 'site-nav__mark--home']}>Zhiqiang He</a>
+    <div class="site-nav__right">
+      {isHome && (
+        <nav aria-label="Sections">
+          <ul class="site-nav__links">
+            {nav.map(({ href, label }) => (
+              <li><a href={href}>{label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      )}
+      <ThemeToggle />
+    </div>
   </div>
 </header>
