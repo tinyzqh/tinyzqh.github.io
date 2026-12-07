@@ -14,6 +14,7 @@ ccf: "A"
 top: true
 tags: ["ood-generalization", "video-streaming", "deep-rl", "benchmark"]
 image: "/images/papers/ood-abr-bench.gif"
+acceptance: "/papers/aaai2027-acceptance.pdf"
 order: 250
 selected: true
 ---

@@ -39,6 +39,7 @@ const pubLinks = (p: Pub) =>
     p.data.project ? { href: p.data.project, label: 'Project' } : null,
     p.data.pdf ? { href: p.data.pdf, label: 'PDF' } : null,
     p.data.code ? { href: p.data.code, label: 'Code' } : null,
+    p.data.acceptance ? { href: p.data.acceptance, label: 'Acceptance' } : null,
   ].filter((l): l is { href: string; label: string } => l !== null);
 
 // Journal metrics, set as a column of mono figures (never joined into one string)

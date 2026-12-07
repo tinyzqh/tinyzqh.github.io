@@ -27,6 +27,7 @@ const publications = defineCollection({
     project: z.string().url().optional(),
     code: z.string().url().optional(),
     pdf: z.string().optional(),
+    acceptance: z.string().optional(),
     image: z.string().optional(),
     tags: z.array(z.string()).default([]),
     selected: z.boolean().default(false),
