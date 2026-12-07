@@ -18,5 +18,5 @@ order: 250
 selected: true
 ---
 
-Video streaming as a zero-cost surrogate for real-world out-of-distribution evaluation of
-reinforcement learning, in place of costly physical experimentation.
+Video streaming as a zero-cost complement to real-world out-of-distribution evaluation of
+reinforcement learning, alongside costly physical experimentation.
